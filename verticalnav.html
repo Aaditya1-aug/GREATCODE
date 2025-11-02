@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marker Sidebar</title>
+<style>
+body {
+  margin: 0;
+  background: #e0f2fe;
+  font-family: Poppins, sans-serif;
+  display: flex;
+  height: 100vh;
+}
+nav {
+  background: #fff;
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+nav a {
+  text-decoration: none;
+  color: #475569;
+  font-weight: 500;
+  padding: 15px 30px;
+  position: relative;
+  transition: color 0.3s;
+}
+nav a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: #3b82f6;
+  transform: scaleY(0);
+  transition: transform 0.3s;
+  transform-origin: top;
+}
+nav a:hover::before {
+  transform: scaleY(1);
+}
+nav a:hover {
+  color: #3b82f6;
+}
+@media(max-width:700px){
+  nav{width:75px;}
+  nav a{font-size:0;}
+  nav a::after{
+    content: attr(data-icon);
+    font-size:22px;
+    margin-left:25px;
+  }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" data-icon="🏠">Home</a>
+  <a href="#" data-icon="🛒">Products</a>
+  <a href="#" data-icon="📞">Contact</a>
+  <a href="#" data-icon="⭐">Favourites</a>
+  <a href="#" data-icon="⚙️">Settings</a>
+</nav>
+</body>
+</html>

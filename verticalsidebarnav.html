@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertical Sidebar</title>
+<style>
+body{
+  background:#111827; height:100vh; margin:0;
+  display:flex; align-items:center; justify-content:flex-start;
+  font-family:Poppins,sans-serif;
+}
+nav{
+  background:#1f2937; width:80px; height:70%; border-radius:0 20px 20px 0;
+  padding:20px 10px; display:flex; flex-direction:column; gap:20px;
+  transition:width 0.4s; overflow:hidden;
+}
+nav:hover{width:220px;}
+nav a{
+  text-decoration:none; color:#9ca3af; font-weight:500;
+  display:flex; align-items:center; gap:12px; transition:0.3s;
+}
+nav a span{opacity:0; white-space:nowrap; transition:opacity 0.3s;}
+nav:hover a span{opacity:1;}
+nav a:hover{color:#10b981;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#">🏠 <span>Home</span></a>
+  <a href="#">🛒 <span>Products</span></a>
+  <a href="#">📞 <span>Contact</span></a>
+  <a href="#">⭐ <span>Favourites</span></a>
+  <a href="#">⚙️ <span>Settings</span></a>
+</nav>
+</body>
+</html>

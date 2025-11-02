@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelVista | Explore the World</title>
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      z-index: 1000;
+      transition: background 0.3s;
+    }
+
+    nav h1 {
+      color: white;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00bfff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero h2 {
+      font-size: 55px;
+      z-index: 1;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-top: 10px;
+      z-index: 1;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Destinations */
+    .destinations {
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .destinations h2 {
+      margin-bottom: 40px;
+      font-size: 32px;
+      color: #0072ff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      margin: 15px 0 5px;
+      color: #333;
+    }
+
+    .card p {
+      padding: 0 15px 20px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: linear-gradient(135deg, #0072ff, #00bfff);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .testimonials h2 {
+      margin-bottom: 40px;
+      font-size: 32px;
+    }
+
+    .reviews {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .review {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 280px;
+    }
+
+    .review img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+
+    .review h4 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .review p {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 {
+        font-size: 35px;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+      nav {
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>TravelVista</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h2>Explore the World with Us</h2>
+    <p>Adventure. Culture. Memories — Your journey begins here.</p>
+  </section>
+
+  <!-- Destinations -->
+  <section id="destinations" class="destinations">
+    <h2>Popular Destinations</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Beach">
+        <h3>Bali, Indonesia</h3>
+        <p>Relax on serene beaches and experience island magic.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Mountains">
+        <h3>Swiss Alps</h3>
+        <p>Snowy peaks, cozy chalets, and breathtaking views.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80" alt="City">
+        <h3>Paris, France</h3>
+        <p>The city of love, art, and timeless elegance awaits you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials">
+    <h2>What Our Travelers Say</h2>
+    <div class="reviews">
+      <div class="review">
+        <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="User1">
+        <h4>Sara Johnson</h4>
+        <p>"TravelVista made my dream vacation to Bali seamless and unforgettable!"</p>
+      </div>
+      <div class="review">
+        <img src="https://randomuser.me/api/portraits/men/2.jpg" alt="User2">
+        <h4>Rohan Patel</h4>
+        <p>"Excellent service, beautiful destinations, and perfect organization!"</p>
+      </div>
+      <div class="review">
+        <img src="https://randomuser.me/api/portraits/women/3.jpg" alt="User3">
+        <h4>Emily Clark</h4>
+        <p>"The Swiss Alps trip was breathtaking — everything was taken care of!"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>📍 TravelVista | Explore. Dream. Discover.</p>
+    <p>📧 contact@travelvista.com | ☎️ +91 98765 43210</p>
+    <p>© 2025 TravelVista. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

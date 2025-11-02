@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glass Vertical Navbar</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #74ABE2, #5563DE);
+  display: flex;
+  font-family: 'Poppins', sans-serif;
+}
+nav {
+  width: 220px;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.2);
+  border-right: 1px solid rgba(255,255,255,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 20px;
+  transition: width 0.4s ease;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 15px 0;
+  position: relative;
+  transition: color 0.3s;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: #fff;
+  transition: width 0.3s;
+}
+nav a:hover::after {
+  width: 100%;
+}
+nav a:hover {
+  color: #e0f2fe;
+}
+@media (max-width: 768px) {
+  nav {
+    width: 70px;
+    align-items: center;
+  }
+  nav a {
+    font-size: 0;
+  }
+  nav a::before {
+    content: attr(data-icon);
+    font-size: 22px;
+    margin: 10px 0;
+  }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" data-icon="🏠">Home</a>
+  <a href="#" data-icon="🛍️">Products</a>
+  <a href="#" data-icon="📞">Contact</a>
+  <a href="#" data-icon="⭐">Favourites</a>
+  <a href="#" data-icon="⚙️">Settings</a>
+</nav>
+</body>
+</html>

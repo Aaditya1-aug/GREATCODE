@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 CSS Navigation Bars</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Poppins, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 70px;
+      padding: 50px 0;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    /* ===== Navbar 1: Simple Rounded Floating ===== */
+    .nav1 {
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      padding: 10px 25px;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav1 a {
+      text-decoration: none;
+      color: #333;
+      font-size: 20px;
+      transition: color 0.3s;
+    }
+
+    .nav1 a:hover {
+      color: #16a34a;
+    }
+
+    /* ===== Navbar 2: Underline Animation ===== */
+    .nav2 {
+      display: flex;
+      gap: 40px;
+      background: #fff;
+      padding: 10px 25px;
+      border-radius: 8px;
+    }
+
+    .nav2 a {
+      position: relative;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+    }
+
+    .nav2 a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #16a34a;
+      transition: 0.3s;
+    }
+
+    .nav2 a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== Navbar 3: Vertical Rounded Sidebar ===== */
+    .nav3 {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      width: 120px;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      gap: 20px;
+    }
+
+    .nav3 a {
+      text-decoration: none;
+      color: #333;
+      transition: transform 0.3s;
+    }
+
+    .nav3 a:hover {
+      transform: scale(1.2);
+      color: #16a34a;
+    }
+
+    /* ===== Navbar 4: Expanding Hover Tabs ===== */
+    .nav4 {
+      display: flex;
+      background: #222;
+      border-radius: 30px;
+      padding: 10px 20px;
+    }
+
+    .nav4 a {
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      transition: background 0.3s, padding 0.3s;
+    }
+
+    .nav4 a:hover {
+      background: #16a34a;
+      padding: 10px 25px;
+    }
+
+    /* ===== Navbar 5: Floating Centered with Glow ===== */
+    .nav5 {
+      display: flex;
+      background: #111;
+      border-radius: 30px;
+      padding: 10px 25px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      gap: 30px;
+    }
+
+    .nav5 a {
+      text-decoration: none;
+      color: #eee;
+      font-size: 20px;
+      transition: text-shadow 0.3s, color 0.3s;
+    }
+
+    .nav5 a:hover {
+      color: #16a34a;
+      text-shadow: 0 0 10px #16a34a;
+    }
+
+    /* ===== Navbar 6: Vertical Expand on Hover ===== */
+    .nav6 {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      overflow: hidden;
+      width: 60px;
+      transition: width 0.4s;
+    }
+
+    .nav6:hover {
+      width: 160px;
+    }
+
+    .nav6 a {
+      text-decoration: none;
+      color: #333;
+      padding: 8px;
+      white-space: nowrap;
+    }
+
+    .nav6:hover a {
+      text-align: left;
+    }
+
+    /* ===== Navbar 7: Rounded Pill Buttons ===== */
+    .nav7 {
+      display: flex;
+      gap: 15px;
+      background: #fff;
+      padding: 10px 20px;
+      border-radius: 50px;
+    }
+
+    .nav7 a {
+      text-decoration: none;
+      padding: 10px 20px;
+      background: #e5e7eb;
+      border-radius: 50px;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .nav7 a:hover {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    /* ===== Navbar 8: Icon Hover Pop ===== */
+    .nav8 {
+      display: flex;
+      gap: 30px;
+      background: #fff;
+      padding: 15px 25px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .nav8 a {
+      font-size: 24px;
+      text-decoration: none;
+      color: #444;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .nav8 a:hover {
+      transform: translateY(-6px);
+      color: #16a34a;
+    }
+
+    /* ===== Navbar 9: Bottom Sticky Bar ===== */
+    .nav9 {
+      position: fixed;
+      bottom: 20px;
+      background: #fff;
+      width: 90%;
+      max-width: 500px;
+      display: flex;
+      justify-content: space-around;
+      border-radius: 30px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .nav9 a {
+      text-decoration: none;
+      color: #333;
+      font-size: 22px;
+      transition: color 0.3s;
+    }
+
+    .nav9 a:hover {
+      color: #16a34a;
+    }
+
+    /* ===== Navbar 10: Floating Circular Menu ===== */
+    .nav10 {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav10 a {
+      background: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+      font-size: 24px;
+      transition: background 0.3s, transform 0.3s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .nav10 a:hover {
+      background: #16a34a;
+      color: #fff;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <section>
+    <h2>1. Rounded Floating Bar</h2>
+    <div class="nav1">
+      <a href="#">🏠</a>
+      <a href="#">➕</a>
+      <a href="#">👤</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Underline Hover</h2>
+    <div class="nav2">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Vertical Rounded Sidebar</h2>
+    <div class="nav3">
+      <a href="#">🏠</a>
+      <a href="#">⭐</a>
+      <a href="#">⚙️</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Expanding Hover Tabs</h2>
+    <div class="nav4">
+      <a href="#">Home</a>
+      <a href="#">Gallery</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Floating Glow Bar</h2>
+    <div class="nav5">
+      <a href="#">🏠</a>
+      <a href="#">➕</a>
+      <a href="#">👤</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Vertical Expand on Hover</h2>
+    <div class="nav6">
+      <a href="#">🏠 Home</a>
+      <a href="#">⭐ Favourites</a>
+      <a href="#">⚙️ Settings</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Rounded Pill Buttons</h2>
+    <div class="nav7">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Icon Pop Hover</h2>
+    <div class="nav8">
+      <a href="#">🏠</a>
+      <a href="#">⭐</a>
+      <a href="#">⚙️</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>9. Bottom Sticky Bar</h2>
+    <div class="nav9">
+      <a href="#">🏠</a>
+      <a href="#">➕</a>
+      <a href="#">👤</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>10. Floating Circular Buttons</h2>
+    <div class="nav10">
+      <a href="#">🏠</a>
+      <a href="#">➕</a>
+      <a href="#">👤</a>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futuristic Digital Clock</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at center, #0f2027, #203a43, #2c5364);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: 'Orbitron', sans-serif;
+      color: #00fff7;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #fff;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px #00fff7, 0 0 30px #00fff7;
+    }
+
+    .clock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 40px 60px;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+      animation: glowPulse 3s infinite ease-in-out;
+    }
+
+    .digit {
+      font-size: 80px;
+      text-shadow: 0 0 20px #00fff7, 0 0 40px #00fff7;
+      position: relative;
+    }
+
+    .colon {
+      font-size: 80px;
+      color: #00fff7;
+      text-shadow: 0 0 10px #00fff7;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 50px rgba(0, 255, 255, 0.6);
+      }
+    }
+
+    /* Simulated changing digits animation */
+    @keyframes change {
+      0%, 100% { content: "12"; }
+      25% { content: "03"; }
+      50% { content: "08"; }
+      75% { content: "10"; }
+    }
+
+    @keyframes changeMin {
+      0%, 100% { content: "45"; }
+      25% { content: "58"; }
+      50% { content: "17"; }
+      75% { content: "30"; }
+    }
+
+    @keyframes changeSec {
+      0%, 100% { content: "21"; }
+      25% { content: "47"; }
+      50% { content: "02"; }
+      75% { content: "36"; }
+    }
+
+    .hr::after {
+      content: "12";
+      animation: change 10s infinite;
+    }
+
+    .min::after {
+      content: "45";
+      animation: changeMin 8s infinite;
+    }
+
+    .sec::after {
+      content: "21";
+      animation: changeSec 6s infinite;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      color: #ccc;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Neon Digital Clock</h1>
+  <div class="clock">
+    <div class="digit hr"></div>
+    <div class="colon">:</div>
+    <div class="digit min"></div>
+    <div class="colon">:</div>
+    <div class="digit sec"></div>
+  </div>
+  <footer>Made with ⚡ by Aadi</footer>
+</body>
+</html>

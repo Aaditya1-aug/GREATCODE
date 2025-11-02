@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A P | Logo Loader</title>
+<style>
+  /* ===== Global Layout ===== */
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #03040d, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* ===== Logo Container ===== */
+  .logo {
+    position: relative;
+    font-size: 4rem;
+    color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #00f5ff, #00ffb8);
+    -webkit-background-clip: text;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 0.5s;
+  }
+
+  /* ===== Glow Outline ===== */
+  .logo::before, .logo::after {
+    content: "A P";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    text-align: center;
+    color: #00f5ff;
+    opacity: 0.2;
+    text-shadow:
+      0 0 10px #00f5ff,
+      0 0 20px #00f5ff,
+      0 0 30px #00f5ff;
+    animation: glow 3s infinite alternate;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: scale(1.05); }
+  }
+
+  @keyframes glow {
+    0% { opacity: 0.2; filter: blur(2px); }
+    50% { opacity: 1; filter: blur(1px); }
+    100% { opacity: 0.4; filter: blur(3px); }
+  }
+
+  /* ===== Orbiting Dots ===== */
+  .orbit {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border: 1px dashed rgba(0,255,255,0.2);
+    border-radius: 50%;
+    animation: rotate 6s linear infinite;
+  }
+  @keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .dot {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: #00f5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #00f5ff;
+  }
+
+  /* ===== Fade Text for Tagline ===== */
+  .tagline {
+    position: absolute;
+    bottom: 80px;
+    width: 100%;
+    text-align: center;
+    color: #00ffcc;
+    opacity: 0;
+    animation: fadeInTagline 2s forwards 2s;
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeInTagline {
+    to { opacity: 0.8; }
+  }
+
+  /* ===== Footer Flicker ===== */
+  footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #00f5ff;
+    font-size: 0.9em;
+    opacity: 0.3;
+    animation: flicker 4s infinite alternate;
+  }
+  @keyframes flicker {
+    0% { opacity: 0.2; }
+    50% { opacity: 0.7; }
+    100% { opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orbit">
+  <div class="dot"></div>
+</div>
+
+<div class="logo">A P</div>
+
+<div class="tagline">Launching Creativity...</div>
+
+<footer>© 2025 Aaditya Pandey</footer>
+
+</body>
+</html>

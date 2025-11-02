@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace Overview</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #111;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+    }
+
+    .section {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+      cursor: pointer;
+    }
+
+    .section:hover {
+      flex: 2.5;
+      z-index: 2;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.6);
+      transition: all 0.5s ease;
+    }
+
+    .section:hover::before {
+      filter: brightness(0.9);
+      transform: scale(1.05);
+    }
+
+    .content {
+      position: absolute;
+      bottom: 30px;
+      left: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+    }
+
+    .section:hover .content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .content h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .content p {
+      font-size: 1rem;
+      line-height: 1.5;
+      width: 80%;
+    }
+
+    /* Background Images */
+    .electronics::before {
+      background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');
+    }
+
+    .fashion::before {
+      background-image: url('https://images.unsplash.com/photo-1520975918318-3d52bb6b46b1');
+    }
+
+    .home::before {
+      background-image: url('https://images.unsplash.com/photo-1505691938895-1758d7feb511');
+    }
+
+    .books::before {
+      background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794');
+    }
+
+    /* Make it responsive */
+    @media (max-width: 800px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .section {
+        height: 25vh;
+      }
+
+      .section:hover {
+        flex: 1.8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="section electronics">
+      <div class="content">
+        <h2>Electronics</h2>
+        <p>Explore the latest gadgets, phones, and accessories designed to make life easier.</p>
+      </div>
+    </div>
+    <div class="section fashion">
+      <div class="content">
+        <h2>Fashion</h2>
+        <p>Discover trending outfits, stylish wear, and the latest in fashion design.</p>
+      </div>
+    </div>
+    <div class="section home">
+      <div class="content">
+        <h2>Home Essentials</h2>
+        <p>From furniture to decor, find everything you need to make your house a home.</p>
+      </div>
+    </div>
+    <div class="section books">
+      <div class="content">
+        <h2>Books & Stationery</h2>
+        <p>Immerse yourself in stories and stock up on stationery for work or study.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

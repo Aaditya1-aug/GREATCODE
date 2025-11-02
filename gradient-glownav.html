@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gradient Glow Sidebar</title>
+<style>
+body {
+  margin: 0;
+  background: #0b0f19;
+  color: white;
+  font-family: Poppins, sans-serif;
+  height: 100vh;
+  display: flex;
+}
+nav {
+  width: 220px;
+  background: linear-gradient(180deg,#1e1e1e,#262b40);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: inset 0 0 15px rgba(255,255,255,0.1);
+}
+nav a {
+  padding: 15px 25px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: 0.3s;
+}
+nav a:hover {
+  border-left: 3px solid #38bdf8;
+  background: linear-gradient(90deg,rgba(56,189,248,0.2),rgba(56,189,248,0));
+  color: #38bdf8;
+}
+@media(max-width:700px){
+  nav {width:80px;}
+  nav a {font-size:0;}
+  nav a::before {
+    content: attr(data-icon);
+    font-size:22px;
+    margin-left:20px;
+  }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" data-icon="🏠">Home</a>
+  <a href="#" data-icon="🛒">Products</a>
+  <a href="#" data-icon="📞">Contact</a>
+  <a href="#" data-icon="⭐">Favourites</a>
+  <a href="#" data-icon="⚙️">Settings</a>
+</nav>
+</body>
+</html>

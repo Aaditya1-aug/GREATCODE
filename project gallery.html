@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aadi's Project Gallery</title>
+<style>
+  /* ===== GLOBAL STYLES ===== */
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #050510, #0a0a22);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    margin-top: 40px;
+    font-size: 2em;
+    text-align: center;
+    color: #00f5ff;
+    text-shadow: 0 0 20px #00f5ff;
+  }
+
+  /* ===== GALLERY GRID ===== */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 60px 0;
+  }
+
+  .card {
+    position: relative;
+    height: 280px;
+    perspective: 1000px;
+  }
+
+  .inner-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+
+  .card:hover .inner-card {
+    transform: rotateY(180deg);
+  }
+
+  .front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 0 25px rgba(0,255,255,0.2);
+  }
+
+  .front {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .back {
+    background: rgba(0, 0, 20, 0.9);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #00f5ff;
+    padding: 20px;
+  }
+
+  .back h3 {
+    margin: 0 0 10px;
+    font-size: 1.3em;
+    text-shadow: 0 0 10px #00f5ff;
+  }
+
+  .back p {
+    font-size: 0.9em;
+    color: #b8ffff;
+    text-align: center;
+  }
+
+  footer {
+    text-align: center;
+    color: #00f5ff;
+    opacity: 0.7;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+<h1>💼 My Project Gallery</h1>
+
+<div class="gallery">
+  <div class="card">
+    <div class="inner-card">
+      <div class="front" style="background-image: url('https://images.unsplash.com/photo-1581093588401-22d1a4b2a6f9?auto=format&fit=crop&w=800&q=60');"></div>
+      <div class="back">
+        <h3>Portfolio Website</h3>
+        <p>A clean, modern site showcasing my projects, skills, and creativity — built with HTML + CSS.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front" style="background-image: url('https://images.unsplash.com/photo-1600267185393-e158a7de3083?auto=format&fit=crop&w=800&q=60');"></div>
+      <div class="back">
+        <h3>RC Car Project</h3>
+        <p>A lightweight and stable RC car built under ₹5000 — combining mechanics and design precision.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front" style="background-image: url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=60');"></div>
+      <div class="back">
+        <h3>Facial Attendance System</h3>
+        <p>An AI-based system using Python and OpenCV for accurate student attendance tracking.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front" style="background-image: url('https://images.unsplash.com/photo-1532619187608-e5375cab36aa?auto=format&fit=crop&w=800&q=60');"></div>
+      <div class="back">
+        <h3>3D Architecture Models</h3>
+        <p>Conceptual architectural designs visualized through precision and geometric composition.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Hover to explore my creations ✨</footer>
+
+</body>
+</html>

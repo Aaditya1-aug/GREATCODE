@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sailing Boat Animation</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(to top, #015871, #69d2e7);
+  position: relative;
+}
+
+/* Waves */
+.wave {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 200px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 1000px 1000px 0 0;
+  animation: waveMove 8s linear infinite;
+}
+.wave:nth-child(1) {
+  bottom: 0;
+  opacity: 0.6;
+  animation-delay: 0s;
+}
+.wave:nth-child(2) {
+  bottom: 10px;
+  opacity: 0.4;
+  animation-delay: 2s;
+}
+.wave:nth-child(3) {
+  bottom: 20px;
+  opacity: 0.3;
+  animation-delay: 4s;
+}
+
+@keyframes waveMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Boat */
+.boat {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translate(-50%, -5px) rotate(-2deg); }
+  50% { transform: translate(-50%, 5px) rotate(2deg); }
+}
+
+/* Boat Body */
+.boat-body {
+  width: 150px;
+  height: 50px;
+  background: #8b4513;
+  border-radius: 0 0 80px 80px;
+  position: relative;
+}
+
+/* Sail */
+.sail {
+  position: absolute;
+  bottom: 50px;
+  left: 70px;
+  width: 0;
+  height: 0;
+  border-left: 50px solid transparent;
+  border-right: 50px solid transparent;
+  border-bottom: 100px solid white;
+  transform: rotate(-10deg);
+}
+
+/* Mast */
+.mast {
+  position: absolute;
+  bottom: 50px;
+  left: 95px;
+  width: 5px;
+  height: 110px;
+  background: #333;
+}
+
+/* Sea reflection */
+.reflection {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 20px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+</style>
+</head>
+<body>
+
+<div class="boat">
+  <div class="mast"></div>
+  <div class="sail"></div>
+  <div class="boat-body"></div>
+  <div class="reflection"></div>
+</div>
+
+<div class="wave"></div>
+<div class="wave"></div>
+<div class="wave"></div>
+
+</body>
+</html>

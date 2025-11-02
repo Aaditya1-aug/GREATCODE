@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day-Night Portfolio</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  transition: background 1s, color 1s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Default (Day) Mode */
+body {
+  background: linear-gradient(to top, #a2d9ff, #e0f7fa);
+  color: #222;
+}
+
+/* Toggle Container */
+.toggle-container {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+}
+input[type="checkbox"] {
+  display: none;
+}
+label {
+  width: 60px;
+  height: 30px;
+  background: #87ceeb;
+  display: block;
+  border-radius: 30px;
+  position: relative;
+  cursor: pointer;
+  transition: background 1s;
+}
+label::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: yellow;
+  border-radius: 50%;
+  top: 2.5px;
+  left: 2.5px;
+  transition: 1s;
+}
+
+/* Portfolio Card */
+.card {
+  width: 350px;
+  padding: 30px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: 1s;
+}
+.card img {
+  width: 100px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+.card h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.card p {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+/* Night Mode */
+input[type="checkbox"]:checked + label {
+  background: #001b33;
+}
+input[type="checkbox"]:checked + label::after {
+  background: #f1f1f1;
+  left: 32px;
+  box-shadow: 0 0 10px 3px #f1f1f1;
+}
+
+/* Apply Night Colors */
+input[type="checkbox"]:checked ~ .card {
+  background: rgba(0,0,0,0.5);
+  color: #f1f1f1;
+  box-shadow: 0 4px 20px rgba(255,255,255,0.2);
+}
+input[type="checkbox"]:checked ~ body {
+  background: linear-gradient(to top, #0d1b2a, #000814);
+}
+</style>
+</head>
+<body>
+
+<div class="toggle-container">
+  <input type="checkbox" id="mode">
+  <label for="mode"></label>
+</div>
+
+<div class="card">
+  <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Profile">
+  <h1>Aaditya Pandey</h1>
+  <p>Creative Front-End Developer | Designer | Dreamer</p>
+</div>
+
+</body>
+</html>

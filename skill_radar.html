@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aadi's Skill Radar</title>
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(circle at center, #020510, #000);
+    color: #00ffe5;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  h1 {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 2.2em;
+    letter-spacing: 1px;
+    color: #00e6ff;
+    text-shadow: 0 0 10px #00e6ff;
+  }
+
+  .radar {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 60px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #001014 20%, #000 100%);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+    overflow: hidden;
+  }
+
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    animation: pulse 3s infinite ease-in-out;
+  }
+
+  .circle:nth-child(1) { width: 100%; height: 100%; top: 0; left: 0; }
+  .circle:nth-child(2) { width: 70%; height: 70%; top: 15%; left: 15%; }
+  .circle:nth-child(3) { width: 40%; height: 40%; top: 30%; left: 30%; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* Sweeping scanner beam */
+  .beam {
+    position: absolute;
+    width: 200px;
+    height: 400px;
+    top: 0;
+    left: 50%;
+    transform-origin: left center;
+    background: linear-gradient(90deg, rgba(0,255,255,0.1), rgba(0,255,255,0));
+    animation: rotate 4s linear infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Skill Dots */
+  .dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #00ffe5;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ffe5;
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* Dots placement (skill points) */
+  .html { top: 30%; left: 75%; }
+  .css { top: 70%; left: 60%; }
+  .python { top: 40%; left: 20%; }
+  .ui { top: 20%; left: 40%; }
+  .logic { top: 80%; left: 35%; }
+
+  /* Labels */
+  .label {
+    position: absolute;
+    color: #00e6ff;
+    font-size: 0.9em;
+    text-shadow: 0 0 6px #00ffe5;
+  }
+
+  .label.html { top: 27%; left: 78%; }
+  .label.css { top: 67%; left: 63%; }
+  .label.python { top: 37%; left: 13%; }
+  .label.ui { top: 17%; left: 35%; }
+  .label.logic { top: 82%; left: 40%; }
+
+  footer {
+    text-align: center;
+    color: #00e6ff;
+    font-size: 0.9em;
+    margin-top: 10px;
+    opacity: 0.6;
+  }
+
+  @media screen and (max-width: 600px) {
+    .radar { width: 280px; height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>My Skill Radar</h1>
+
+<div class="radar">
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="beam"></div>
+
+  <!-- Skill Dots -->
+  <div class="dot html"></div>
+  <div class="dot css"></div>
+  <div class="dot python"></div>
+  <div class="dot ui"></div>
+  <div class="dot logic"></div>
+
+  <!-- Labels -->
+  <div class="label html">HTML</div>
+  <div class="label css">CSS</div>
+  <div class="label python">Python</div>
+  <div class="label ui">UI Design</div>
+  <div class="label logic">Logic & Structure</div>
+</div>
+
+<footer>Radar scanning… always learning ⚡</footer>
+
+</body>
+</html>

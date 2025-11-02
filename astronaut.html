@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Space Scene</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000 100%);
+  overflow: hidden;
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite ease-in-out alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.3; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+/* Astronaut */
+.astronaut {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translate(-50%, -48%); }
+  50% { transform: translate(-50%, -52%); }
+}
+
+/* Astronaut Body */
+.helmet {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at 30% 30%, #333, #000);
+  border-radius: 50%;
+  position: absolute;
+  left: 20px;
+  top: 0;
+  border: 4px solid #fff;
+}
+.body {
+  width: 70px;
+  height: 90px;
+  background: #fff;
+  border-radius: 10px;
+  position: absolute;
+  top: 85px;
+  left: 25px;
+}
+.arm {
+  width: 20px;
+  height: 60px;
+  background: #fff;
+  position: absolute;
+  border-radius: 10px;
+}
+.arm.left { left: 5px; top: 90px; transform: rotate(30deg); }
+.arm.right { right: 5px; top: 90px; transform: rotate(-30deg); }
+.leg {
+  width: 20px;
+  height: 60px;
+  background: #fff;
+  position: absolute;
+  border-radius: 10px;
+}
+.leg.left { left: 35px; top: 165px; transform: rotate(10deg); }
+.leg.right { right: 35px; top: 165px; transform: rotate(-10deg); }
+</style>
+</head>
+<body>
+
+<!-- Random stars -->
+<script>
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement('div');
+  star.classList.add('star');
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = (Math.random() * 2) + 's';
+  document.body.appendChild(star);
+}
+</script>
+
+<div class="astronaut">
+  <div class="helmet"></div>
+  <div class="body"></div>
+  <div class="arm left"></div>
+  <div class="arm right"></div>
+  <div class="leg left"></div>
+  <div class="leg right"></div>
+</div>
+
+</body>
+</html>

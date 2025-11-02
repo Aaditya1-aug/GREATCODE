@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aadi's World Map Portfolio</title>
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(circle at center, #ccccde, #000);
+    color: #ec8612;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  h1 {
+    text-align: center;
+    color: #00f5ff;
+    margin-top: 40px;
+    font-size: 2em;
+    text-shadow: 0 0 15px #00f5ff;
+    letter-spacing: 1px;
+  }
+
+  .map-container {
+    position: relative;
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    aspect-ratio: 16/9;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg') center/contain no-repeat;
+    filter: brightness(0.7);
+  }
+
+  /* Glowing points (destinations or projects) */
+  .point {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #00ffe5;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00ffe5;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.6); opacity: 1; }
+  }
+
+  /* Connecting glow lines */
+  .line {
+    position: absolute;
+    background: linear-gradient(90deg, #00ffe5, transparent);
+    height: 2px;
+    width: 150px;
+    opacity: 0.5;
+    box-shadow: 0 0 10px #00ffe5;
+    transform-origin: left center;
+  }
+
+  /* Labels */
+  .label {
+    position: absolute;
+    color: #130428;
+    font-size: 0.9em;
+    text-shadow: 0 0 6px #00ffe5;
+  }
+
+  /* Points & labels placement (you can modify freely) */
+  .india { top: 58%; left: 66%; }
+  .usa { top: 43%; left: 20%; }
+  .uk { top: 35%; left: 47%; }
+  .japan { top: 45%; left: 85%; }
+  .australia { top: 80%; left: 82%; }
+
+  .label.india { top: 61%; left: 68%; }
+  .label.usa { top: 46%; left: 22%; }
+  .label.uk { top: 38%; left: 49%; }
+  .label.japan { top: 48%; left: 87%; }
+  .label.australia { top: 83%; left: 84%; }
+
+  /* Animated connecting lines */
+  .line1 { top: 47%; left: 27%; width: 390px; transform: rotate(10deg); animation: glowLine 3s infinite; }
+  .line2 { top: 49%; left: 67%; width: 190px; transform: rotate(-10deg); animation: glowLine 3s infinite 1s; }
+
+  @keyframes glowLine {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; box-shadow: 0 0 20px #00ffe5; }
+  }
+
+  footer {
+    text-align: center;
+    color: #00e6ff;
+    margin-top: 20px;
+    font-size: 0.9em;
+    opacity: 0.7;
+  }
+
+  @media screen and (max-width: 700px) {
+    h1 { font-size: 1.6em; }
+    .map-container { width: 95%; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🌍 My World of Projects</h1>
+
+<div class="map-container">
+  <!-- Glowing points -->
+  <div class="point usa"></div>
+  <div class="point uk"></div>
+  <div class="point india"></div>
+  <div class="point japan"></div>
+  <div class="point australia"></div>
+
+  <!-- Connecting glow lines -->
+  <div class="line line1"></div>
+  <div class="line line2"></div>
+
+  <!-- Labels -->
+  <div class="label usa">USA</div>
+  <div class="label uk">UK</div>
+  <div class="label india">India</div>
+  <div class="label japan">Japan</div>
+  <div class="label australia">Australia</div>
+</div>
+
+<footer>Every dot is a dream taking shape ⚡</footer>
+
+</body>
+</html>
